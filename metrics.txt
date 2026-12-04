@@ -1,0 +1,5 @@
+Model evaluation (fixed 80/20 test split, random_state=42)
+RandomForest: R2=0.8062, MAE=1.1778, RMSE=1.9937
+ExtraTrees: R2=0.7580, MAE=1.3065, RMSE=2.2274
+HistGradientBoosting: R2=0.8071, MAE=1.2903, RMSE=1.9888
+Selected model: HistGradientBoosting
