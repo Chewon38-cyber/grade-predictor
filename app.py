@@ -26,6 +26,25 @@ def get_input():
         "famrel":4, "freetime":3, "goout":3, "Dalc":1, "Walc":2, "health":4,
         "absences":2, "G1":10, "G2":11,
     }
+    valid_values = {
+        "school": {"GP", "MS"}, "sex": {"F", "M"}, "address": {"U", "R"},
+        "famsize": {"LE3", "GT3"}, "Pstatus": {"T", "A"},
+        "Mjob": {"teacher", "health", "services", "at_home", "other"},
+        "Fjob": {"teacher", "health", "services", "at_home", "other"},
+        "reason": {"home", "reputation", "course", "other"},
+        "guardian": {"mother", "father", "other"},
+        "schoolsup": {"yes", "no"}, "famsup": {"yes", "no"},
+        "paid": {"yes", "no"}, "activities": {"yes", "no"},
+        "nursery": {"yes", "no"}, "higher": {"yes", "no"},
+        "internet": {"yes", "no"}, "romantic": {"yes", "no"},
+    }
+    numeric_ranges = {
+        "age": (15, 22), "Medu": (0, 4), "Fedu": (0, 4),
+        "traveltime": (1, 4), "studytime": (1, 4), "failures": (0, 4),
+        "famrel": (1, 5), "freetime": (1, 5), "goout": (1, 5),
+        "Dalc": (1, 5), "Walc": (1, 5), "health": (1, 5),
+        "absences": (0, None), "G1": (0, 20), "G2": (0, 20),
+    }
     print("\n학생 정보를 입력하세요. Enter를 누르면 기본값을 사용합니다.")
     row = {}
     for key, default in defaults.items():
@@ -33,8 +52,17 @@ def get_input():
         if not value:
             value = default
         if isinstance(default, int):
-            try: value = int(value)
-            except ValueError: print("숫자가 아니어서 기본값 사용"); value = default
+            try:
+                value = int(value)
+                lower, upper = numeric_ranges[key]
+                if value < lower or (upper is not None and value > upper):
+                    raise ValueError
+            except ValueError:
+                print(f"잘못된 숫자입니다. 기본값({default})을 사용합니다.")
+                value = default
+        elif value not in valid_values[key]:
+            print(f"잘못된 입력입니다. 기본값({default})을 사용합니다.")
+            value = default
         row[key] = value
     return pd.DataFrame([row])
 
